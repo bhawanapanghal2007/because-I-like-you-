@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Little Surprise</title>
+
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#fff7fb;display:flex;justify-content:center;padding:20px}
+.app{width:100%;max-width:900px;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.1);overflow:hidden}
+header{text-align:center;padding:12px;border-bottom:1px solid #eee}
+.page{display:none;padding:30px;min-height:420px;text-align:center}
+.page.active{display:block}
+button{padding:10px 18px;border:none;border-radius:12px;cursor:pointer;font-weight:700}
+.yes{background:#6ee7b7}.no{background:#ffd6e8}
+.gifts{display:flex;gap:20px;justify-content:center;margin-top:20px}
+.gift{width:120px;height:150px;border-radius:12px;background:#fff0f6;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gift img{width:90px}
+.panel{display:none}.panel.active{display:block}
+.envelope-img{width:300px;cursor:pointer;border-radius:12px}
+.cd{width:170px;height:170px;border-radius:50%;overflow:hidden;margin:20px auto;border:6px solid #fff}
+.cd img{width:100%;height:100%;object-fit:cover;object-position:center}
+.rotating{animation:spin 5s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.final{background:#8b0f2c;color:#f5e6d8;padding:70px 20px}
+</style>
+</head>
+
+<body>
+<div class="app">
+<header><h2>little surprise</h2></header>
+
+<section class="page active" id="page1">
+<img src="images/cat_green.png" width="260">
+<p><em>hehehehe I made you this</em></p>
+<button class="yes" onclick="go(2)">next →</button>
+</section>
+
+<section class="page" id="page2">
+<h3>please accept the gift</h3>
+<img src="images/cat_bouquet.png" width="300"><br><br>
+<button class="yes" onclick="go(3)">yes 💖</button>
+<button class="no">no 😿</button>
+</section>
+
+<section class="page" id="page3">
+<h3>gift for you</h3>
+
+<div class="gifts">
+<div class="gift" onclick="openGift(1)"><img src="images/gift_box.png"></div>
+<div class="gift" onclick="openGift(2)"><img src="images/gift_box.png"></div>
+<div class="gift" onclick="openGift(3)"><img src="images/gift_box.png"></div>
+</div>
+
+<div class="panel" id="gift1">
+<h4>Envelope — click to open</h4>
+<img id="envImg" class="envelope-img" src="images/envelope1.png">
+<br><br>
+<button onclick="closeGifts()">back</button>
+</div>
+
+<div class="panel" id="gift2">
+<h4>Song for you 🎧</h4>
+<div class="cd" id="cd">
+<img src="images/your_selfie_cd.png">
+</div>
+<button class="yes" onclick="playSong()">▶ play song</button>
+<button onclick="stopSong()">stop & back</button>
+<audio id="song" src="blue_yungkai.mp3"></audio>
+</div>
+
+<div class="panel" id="gift3">
+<h4>reasons I love you</h4>
+<img src="images/your_bouquet_love.png" width="260"><br><br>
+<button class="yes" onclick="showFinal()">open</button>
+<p style="margin-top:14px;font-style:italic;color:#6b7280">
+hehehe do you think I need reason to love you?
+</p>
+</div>
+</section>
+
+<section class="final page" id="final">
+<h1>I love you so much my cutuuu 💖</h1>
+</section>
+</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+const panels=document.querySelectorAll('.panel');
+const song=document.getElementById('song');
+const cd=document.getElementById('cd');
+const envImg=document.getElementById('envImg');
+
+const envelopeImgs=[
+'images/envelope1.png',
+'images/envelope2.png',
+'images/loveyou_pattern.png'
+];
+let envIndex=0;
+
+function go(n){
+pages.forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+n).classList.add('active');
+}
+function openGift(n){
+panels.forEach(p=>p.classList.remove('active'));
+document.getElementById('gift'+n).classList.add('active');
+}
+function closeGifts(){
+panels.forEach(p=>p.classList.remove('active'));
+}
+function playSong(){
+song.play();
+cd.classList.add('rotating');
+}
+function stopSong(){
+song.pause();
+song.currentTime=0;
+cd.classList.remove('rotating');
+closeGifts();
+}
+function showFinal(){
+pages.forEach(p=>p.classList.remove('active'));
+document.getElementById('final').classList.add('active');
+}
+
+envImg.addEventListener('click',()=>{
+envIndex++;
+if(envIndex<envelopeImgs.length){
+envImg.src=envelopeImgs[envIndex];
+}else{
+envIndex=0;
+envImg.src=envelopeImgs[0];
+closeGifts();
+}
+});
+</script>
+</body>
+</html>
